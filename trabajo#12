@@ -1,0 +1,68 @@
+import java.util.Scanner;
+
+public class NotasEstudiantes {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("¿Cuántos estudiantes desea ingresar?: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // limpiar buffer
+
+        // CICLO PARA N ESTUDIANTES
+        for (int i = 1; i <= n; i++) {
+
+            System.out.println("\n===== Estudiante #" + i + " =====");
+
+            System.out.print("Nombre: ");
+            String nombre = sc.nextLine();
+
+            System.out.print("Fallas (0 - 20): ");
+            int fallas = sc.nextInt();
+
+            System.out.print("Nota trabajos (0 - 50): ");
+            double notaTrabajos = sc.nextDouble();
+
+            System.out.print("Nota parcial (0 - 50): ");
+            double notaParcial = sc.nextDouble();
+
+            sc.nextLine(); // limpiar buffer
+
+            // VALIDACIÓN DE FALLAS
+            if (fallas >= 4) {
+                System.out.println("--------------------------------------------------");
+                System.out.println("Estudiante: " + nombre);
+                System.out.println("Estado: ❌ PERDIDO POR FALLAS (" + fallas + " fallas)");
+                System.out.println("--------------------------------------------------");
+                continue; // pasa al siguiente estudiante
+            }
+
+            // ASISTENCIA SOBRE 50 PUNTOS
+            double asistenciaPuntos = ((20 - fallas) / 20.0) * 50;
+
+            // PORCENTAJES
+            double notaFinal =
+                    (notaTrabajos * 0.30) +
+                    (notaParcial  * 0.40) +
+                    (asistenciaPuntos * 0.30);
+
+            // RESULTADOS
+            System.out.println("--------------------------------------------------");
+            System.out.println("Estudiante: " + nombre);
+            System.out.println("Trabajos 30%: " + (notaTrabajos * 0.30));
+            System.out.println("Parcial  40%: " + (notaParcial * 0.40));
+            System.out.println("Asistencia 30%: " + (asistenciaPuntos * 0.30));
+            System.out.println("NOTA FINAL: " + notaFinal + " / 50");
+
+            if (notaFinal >= 30) {
+                System.out.println("RESULTADO: ✔ APROBADO");
+            } else {
+                System.out.println("RESULTADO: ❌ REPROBADO");
+            }
+            System.out.println("--------------------------------------------------");
+        }
+
+        System.out.println("\nRegistro finalizado.");
+    }
+}
